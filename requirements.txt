@@ -1,0 +1,7 @@
+opencv-python
+numpy
+scikit-learn
+pandas
+pillow
+streamlit
+tqdm
