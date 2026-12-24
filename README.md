@@ -28,3 +28,42 @@ image = PIL.Image.open(uploaded_file).convert("RGB")
 image = PIL.ImageOps.exif_transpose(image)
 
 При сдаче лабораторной работы необходимо демонстрировать страницу с веб-интерфейсов (сгенерированную Streamlit, или же можно сделать свою реализацию) и программный код в репозитории.
+
+# Запуск
+
+## Установка зависимостей
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Подготовка данных
+
+- `data/train_images/` — 100–200 изображений (например, COCO128)
+- `data/db_images/`    — 1000+ изображений (например, Pascal VOC)
+
+## Офлайн-этапы (выполняются один раз)
+
+1) Обучение словаря визуальных слов:
+```sh
+python -m src.train_vocab \
+	--train-dir data/train_images \
+	--output models/kmeans.pkl --n-clusters 1024
+```
+
+2) Построение индекса базы:
+```sh
+python -m src.build_index \
+	--db-dir data/db_images \
+	--model models/kmeans.pkl \
+	--output-csv models/image_index.csv \
+	--output-npy models/image_vectors.npy
+```
+
+## Онлайн-этап
+
+```sh
+streamlit run app.py
+```
